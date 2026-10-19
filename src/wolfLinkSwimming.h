@@ -4,6 +4,7 @@
 #include "mods/svc/hook.hpp"
 #include "mods/api.h"
 #include "d/actor/d_a_alink.h"
+#include "d/actor/d_a_midna.h"
 #include "types.h"
 
 namespace WolfLinkSwimming
@@ -18,6 +19,7 @@ DEFINE_HOOK(&daAlink_c::wolfFootBgCheck, HookWolfFootBgCheck);
 DEFINE_HOOK(&daAlink_c::jointControll, HookJointControl);
 DEFINE_HOOK(&daAlink_c::setWolfTailAngle, HookSetWolfTailAngle);
 DEFINE_HOOK(&daAlink_c::setWolfFootMatrix, HookSetWolfFootMatrix);
+DEFINE_HOOK(&daMidna_c::setAnm, HookMidnaSetAnm);
 
 const float SWIM_ACCEL = 1.0f;
 const float MAX_SINK_SPEED = -10.0f;
@@ -63,4 +65,5 @@ void postWolfFootBgCheck(ModContext*, void* args, void*, void*);
 HookAction preJointControl(ModContext*, void* args, void* retval, void*);
 void postSetWolfTailAngle(ModContext*, void* args, void*, void*);
 HookAction preSetWolfFootMatrix(ModContext*, void* args, void* retval, void*);
+void postMidnaSetAnm(ModContext*, void* args, void*, void*);
 }

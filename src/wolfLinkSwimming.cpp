@@ -8,6 +8,7 @@
 #include "mods/api.h"
 #include "d/actor/d_a_alink.h"
 #include "d/actor/d_a_player.h"
+#include "d/actor/d_a_midna.h"
 #include "d/d_com_inf_game.h"
 #include "m_Do/m_Do_controller_pad.h"
 #include "types.h"
@@ -27,6 +28,7 @@ ModResult WolfLinkSwimming::init() {
     PRE_HOOK(HookJointControl, preJointControl);
     POST_HOOK(HookSetWolfTailAngle, postSetWolfTailAngle);
     PRE_HOOK(HookSetWolfFootMatrix, preSetWolfFootMatrix);
+    POST_HOOK(HookMidnaSetAnm, postMidnaSetAnm);
 
     return MOD_OK;
 }
@@ -512,4 +514,21 @@ HookAction WolfLinkSwimming::preSetWolfFootMatrix(ModContext*, void* args, void*
     }
     
     return HOOK_CONTINUE;
+}
+
+// fixes midna's back angle while swimming
+void WolfLinkSwimming::postMidnaSetAnm(ModContext*, void* args, void*, void*) {
+    if (!Config::getWolfLinkSwimming()) {
+        return;
+    }
+
+    daMidna_c* midna = mods::arg<daMidna_c*>(args, 0);
+    daAlink_c* player = daAlink_getAlinkActorClass();
+    
+    if (player && player->checkWolf() 
+        && player->checkModeFlg(daAlink_c::MODE_SWIMMING))
+    {
+        // this flag makes midna not try to always face forward
+        midna->offStateFlg0(daMidna_c::FLG0_UNK_4);
+    }
 }
