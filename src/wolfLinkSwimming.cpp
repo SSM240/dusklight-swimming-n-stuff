@@ -157,7 +157,9 @@ void WolfLinkSwimming::replaceWolfSwimWait(ModContext*, void* args, void* retval
     float rate = player->checkWolfDashMode()
         ? player->mpHIO->mWolf.mWlSwim.m.mIdleAnmSpeed
         : player->mpHIO->mWolf.mWlSwim.m.mIdleAnmSpeedWeak;
-    rate *= WolfLinkSwimming::getSwimAnimSpeedMult(player);
+    if (Config::getDynamicSwimAnimRate()) {
+        rate *= WolfLinkSwimming::getSwimAnimSpeedMult(player);
+    }
     player->mUnderFrameCtrl->setRate(rate);
 
     // unchanged logic from original
@@ -206,7 +208,9 @@ void WolfLinkSwimming::replaceWolfSwimMove(ModContext*, void* args, void* retval
               ? player->mpHIO->mWolf.mWlSwim.m.mMoveMaxAnmSpeed
               : player->mpHIO->mWolf.mWlSwim.m.mMoveMaxAnmSpeedWeak;
         }
-        rate *= getSwimAnimSpeedMult(player);
+        if (Config::getDynamicSwimAnimRate()) {
+            rate *= getSwimAnimSpeedMult(player);
+        }
         player->mUnderFrameCtrl->setRate(rate);
     }
 

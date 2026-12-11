@@ -18,5 +18,6 @@ bool getHoldRToBubble();
 bool getWolfLinkBubbles();
 bool getDynamicBubbles();
 bool getDisableBloop();
+bool getDynamicSwimAnimRate();
 
 }

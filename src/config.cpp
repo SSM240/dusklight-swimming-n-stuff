@@ -15,6 +15,7 @@ static ConfigVarHandle disableBloopHandle;
 static ConfigVarHandle holdRToBubbleHandle;
 static ConfigVarHandle dynamicBubblesHandle;
 static ConfigVarHandle wolfLinkBubblesHandle;
+static ConfigVarHandle swimAnimRateHandle;
 
 static void addControl(UiElementHandle pane, const UiControlDesc& desc) {
     svc_ui->pane_add_control(mod_ctx, pane, &desc, nullptr);
@@ -100,6 +101,15 @@ static ModResult buildSettingsTab(
     addControl(left, control);
 
     svc_ui->pane_add_section(mod_ctx, left, "Visuals");
+
+    control = createConfigControl(swimAnimRateHandle, UI_CONTROL_TOGGLE,
+        "Wolf Link Dynamic Swim Anim Speed",
+        "While underwater, Wolf Link's swimming animations will be slower "
+        "than normal, and increase in speed as oxygen decreases."
+        "<br/><br/>"
+        "No effect on human Link."
+    );
+    addControl(left, control);
 
     control = createConfigControl(wolfLinkBubblesHandle, UI_CONTROL_TOGGLE,
         "Wolf Link Makes Bubbles",
@@ -206,6 +216,7 @@ ModResult Config::init() {
     registerBoolOption("dynamicBubbleFrequency", true, dynamicBubblesHandle);
     registerBoolOption("wolfLinkBubbles", true, wolfLinkBubblesHandle);
     registerBoolOption("disableBloopSound", false, disableBloopHandle);
+    registerBoolOption("swimAnimRate", true, swimAnimRateHandle);
 
     UiModsPanelDesc panelDesc = UI_MODS_PANEL_DESC_INIT;
     panelDesc.build = buildModPanel;
@@ -225,3 +236,4 @@ bool Config::getHoldRToBubble() {
 }
 bool Config::getWolfLinkBubbles() { return getBool(wolfLinkBubblesHandle); }
 bool Config::getDisableBloop() { return getBool(disableBloopHandle); }
+bool Config::getDynamicSwimAnimRate() { return getBool(swimAnimRateHandle); }
